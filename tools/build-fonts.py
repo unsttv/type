@@ -955,8 +955,8 @@ def build_fea_features(
 # -----------------------------
 # Master generation
 # -----------------------------
-def compute_global_vertical_metrics() -> Tuple[int, int]:
-    t_max = hght_scale_from_value(400.0)
+def compute_global_vertical_metrics(hght_value: float = 150.0) -> Tuple[int, int]:
+    t_max = hght_scale_from_value(hght_value)
     base_y = warp_y_pos(SVG_BASELINE_Y, t_max)
     top_y = warp_y_pos(0.0, t_max)
     bot_y = warp_y_pos(SVG_BASE_H, t_max)
@@ -1134,18 +1134,22 @@ def build_master_ttf(
                 color_layers_map[gname] = layer_defs
 
     ASCENT, DESCENT = compute_global_vertical_metrics()
+    WIN_ASCENT, WIN_DESCENT = compute_global_vertical_metrics(400.0)
 
     fb = FontBuilder(UPM, isTTF=True)
     fb.setupGlyphOrder(glyph_order)
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyf)
     fb.setupHorizontalMetrics(hmtx)
-    fb.setupHorizontalHeader(ascent=ASCENT, descent=DESCENT)
+    fb.setupHorizontalHeader(ascent=ASCENT, descent=DESCENT, lineGap=0)
     fb.setupOS2(
         sTypoAscender=ASCENT,
         sTypoDescender=DESCENT,
-        usWinAscent=ASCENT,
-        usWinDescent=-DESCENT,
+        sTypoLineGap=0,
+        usWinAscent=WIN_ASCENT,
+        usWinDescent=-WIN_DESCENT,
+        version=4,
+        fsSelection=1 << 7,
     )
     fb.setupNameTable(
         {

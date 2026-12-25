@@ -198,7 +198,7 @@ Both ``wdth`` and `hght` can take on a value between 25 and 400, 100 being the d
 1. Design new glyph using the [glyph designer](tools/glyph-designer.html).
 2. Save SVG to ``src``.
 3. Run `py tools\generate-data.py`.
-4. Run `py tools\generate-fonts.py`.
+4. Run `py tools\build-fonts.py`.
 5. Run `py tools\generate-manifest.py`.
 6. Run `py tools\generate-templates.py`.
 
